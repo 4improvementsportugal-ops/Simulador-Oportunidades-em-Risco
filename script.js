@@ -91,6 +91,7 @@ form.addEventListener('submit', event => {
     receita_potencial: Math.round(deals * scenario.revenue),
     origem: 'Simulador de Oportunidades em Risco | 4Improvements',
     pagina_url: window.location.href,
+    ad_id: ORIGEM_ANUNCIO.ad_id, adset_id: ORIGEM_ANUNCIO.adset_id, campaign_id: ORIGEM_ANUNCIO.campaign_id, utm_source: ORIGEM_ANUNCIO.utm_source, utm_medium: ORIGEM_ANUNCIO.utm_medium, utm_campaign: ORIGEM_ANUNCIO.utm_campaign, utm_content: ORIGEM_ANUNCIO.utm_content, utm_term: ORIGEM_ANUNCIO.utm_term,
     event_id: eventId,
     timestamp: new Date().toISOString()
   };
