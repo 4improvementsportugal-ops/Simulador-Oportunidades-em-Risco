@@ -73,6 +73,8 @@ form.addEventListener('submit', event => {
   const deals = risk * scenario.conversion / 100;
   const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2,10);
 
+  // Se o index.html vier de uma cópia antiga em cache, a lead segue na mesma, só sem o anúncio.
+  const origemAnuncio = window.ORIGEM_ANUNCIO || {};
   const payload = {
     name: fullName,
     first_name: parts[0],
@@ -91,6 +93,7 @@ form.addEventListener('submit', event => {
     receita_potencial: Math.round(deals * scenario.revenue),
     origem: 'Simulador de Oportunidades em Risco | 4Improvements',
     pagina_url: window.location.href,
+    ad_id: origemAnuncio.ad_id || '', adset_id: origemAnuncio.adset_id || '', campaign_id: origemAnuncio.campaign_id || '', utm_source: origemAnuncio.utm_source || '', utm_medium: origemAnuncio.utm_medium || '', utm_campaign: origemAnuncio.utm_campaign || '', utm_content: origemAnuncio.utm_content || '', utm_term: origemAnuncio.utm_term || '',
     event_id: eventId,
     timestamp: new Date().toISOString()
   };
